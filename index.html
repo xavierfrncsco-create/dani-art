@@ -1297,6 +1297,7 @@ let products = [
   link: 'https://drive.google.com/file/d/191mRphWpuNDQ5ug-RuAHKGP368_0ZiWd/view?usp=sharing',
   imagen: '/producto25.jpeg',
   badge: 'new',
+  destacado: true,
   active: true,
   },
    {
@@ -1310,6 +1311,7 @@ let products = [
   imagen: '/producto26.jpeg',
   gratis: true,
   badge: 'new',
+  destacado: true,
   active: true,
   },
    {
@@ -1323,6 +1325,7 @@ let products = [
   imagen: '/producto27.jpeg',
   gratis: true,
   badge: 'new',
+  destacado: true,
   active: true,
   },
    {
@@ -1336,6 +1339,7 @@ let products = [
   imagen: '/producto28.jpeg',
   gratis: true,
   badge: 'new',
+  destacado: true,
   active: true,
   },
 ];
@@ -1361,7 +1365,9 @@ let productosVisibles = 12;
 function renderGrid() {
     const g = document.getElementById('productGrid');
     if (!g) return;
-    const active = products.filter(p => p.active);
+    const active = products
+  .filter(p => p.active)
+  .sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0));
     if (active.length === 0) {
       g.innerHTML = '<p style="color:var(--muted);font-size:14px;padding:2rem 0;">No hay productos activos.</p>';
       return;
